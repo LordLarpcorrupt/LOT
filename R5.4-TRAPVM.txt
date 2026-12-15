@@ -1,0 +1,28 @@
+LOT v4.7 R5.4 trap VM architecture
+
+v4.7 Luau anti-tamper is no longer prepended to the user source.
+
+When anti-tamper is enabled, LOT now compiles:
+- the real user chunk as its own prototype tree;
+- the anti-tamper as its own trap prototype tree;
+- 4-6 fake/decoy prototype trees containing believable Roblox/integrity constants;
+- a tiny bootstrap root that executes the trap, checks an opaque per-build pass value,
+  and only then invokes the real program with the original varargs.
+
+Ir.cs already independently randomizes child prototype positions, constant slots,
+instruction order/layout, affine opcode parameters and isolated codecs. Therefore the
+trap, decoys and real program receive independent per-prototype layouts inside the
+same protected VM container.
+
+The old v4.7 clear VM-template sabotage hook (`local sabotaged=false`) is disabled.
+It remains compiled only for legacy v4.4-v4.6 builds.
+
+Anti-tamper detection still sets:
+  getgenv().LOT = "https://discord.gg/MCFSxSqRVp"
+and prints:
+  larpcorrupt was here :)
+then returns without unlocking the real program.
+
+Expected progress lines with anti-tamper enabled:
+  [LOT-PROGRESS] 42 Isolated trap VM + N decoy prototypes ready
+  [LOT-PROGRESS] 66 VM47V2-R5.4 trap const affine container ready

@@ -1,0 +1,12 @@
+R5.3 const promotion
+
+For Luau v4.7 output only:
+- `local function f` becomes `const function f` when f is never reassigned.
+- `local x = ...` / `local x,y = ...` become const only if every binding is
+  initialized exactly once and no later direct/compound/simple multi-assignment
+  is detected.
+- Mutable VM state remains local.
+- Lua 5.1/FiveM output is unchanged.
+
+Luau const is a binding immutability feature; tables referenced by const bindings
+can still be mutated.

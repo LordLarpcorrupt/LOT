@@ -1,0 +1,20 @@
+LOT v4.7 R5.3 — const output
+
+v4.7 Luau now promotes immutable generated VM locals to Luau `const`.
+
+This is NOT a blind string replacement. Mutable VM variables must stay local,
+otherwise the generated program would fail when it updates pc/stack/decoder state.
+
+Examples:
+  local function decode(...)  -> const function <renamed>(...)
+  local fixed = ...           -> const <renamed> = ...
+
+when those bindings are never reassigned.
+
+Only preset=luau uses this pass. FiveM/Lua 5.1 keep normal local declarations.
+
+Build:
+  dotnet build .\src\LuaObfuscationTech.V47.csproj -c Release
+
+Expected internal marker:
+  [LOT-PROGRESS] 66 VM47V2-R5.3 const affine container ready

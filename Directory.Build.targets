@@ -1,0 +1,5 @@
+<Project>
+  <!-- Compilation inputs are explicitly set in Directory.Build.props.
+       A late Compile Remove glob cannot reliably prevent NETSDK's default
+       recursive Compile glob from including sibling version obj files. -->
+</Project>

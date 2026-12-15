@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup>
+    <!-- Each LOT version has its own restore and compilation state. -->
+    <BaseIntermediateOutputPath>obj/$(MSBuildProjectName)/</BaseIntermediateOutputPath>
+    <BaseOutputPath>bin/$(MSBuildProjectName)/</BaseOutputPath>
+    <!-- Critical: default recursive source globs pick up generated AssemblyInfo
+         from older versions after those versions have been built. -->
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- All handwritten C# source files are at src's root. Never compile
+         generated sources from any version's nested obj directory. -->
+    <Compile Include="$(MSBuildThisFileDirectory)*.cs" />
+  </ItemGroup>
+</Project>
